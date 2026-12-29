@@ -2,7 +2,7 @@
 
 An Apple Weather–style live forecast app for the web. Built as a fast, installable static site with real forecasts, animated condition-aware skies, frosted glass cards, interactive detail popups, saved cities, unit preferences, and full-screen weather maps.
 
-**Live site:** [thepc101.github.io/weather](https://thepc101.github.io/weather/)
+**Live site:** [thepc.is-a.dev/weather](https://thepc.is-a.dev/weather/) (GitHub Pages: [thepc101.github.io/weather](https://thepc101.github.io/weather/))
 
 ![Weather home screen](docs/screenshots/home-desktop.png)
 
@@ -108,7 +108,7 @@ The workflow at `.github/workflows/deploy.yml` builds, tests, and deploys the si
 
 1. Push the repository to GitHub.
 2. In **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**.
-3. Push to `main` (or run the workflow manually). The site will be available at `https://<user>.github.io/<repo>/`.
+3. Push to `main` (or run the workflow manually). For this repository the site is served at [thepc.is-a.dev/weather](https://thepc.is-a.dev/weather/); a project without a custom domain uses `https://<user>.github.io/<repo>/`.
 
 Vite uses `base: './'`, so the build works from any subpath or custom domain. The app has no client-side routes, so no SPA 404 fallback is required.
 
