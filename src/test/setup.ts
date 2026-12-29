@@ -31,8 +31,7 @@ if (!window.ResizeObserver) {
     unobserve() {}
     disconnect() {}
   }
-  // @ts-expect-error test polyfill
-  window.ResizeObserver = ResizeObserverMock;
+  window.ResizeObserver = ResizeObserverMock as unknown as typeof ResizeObserver;
 }
 
 if (!Element.prototype.scrollIntoView) {

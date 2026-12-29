@@ -463,7 +463,9 @@ export async function fetchMapGrid(
   signal?: AbortSignal,
 ): Promise<MapGridData> {
   if (layer === 'precipitation') return { layer, points: [] };
-  const points: GridPoint[] = buildGridPoints(center.latitude, center.longitude);
+  // A wide latitude span keeps the overlay covering the map in portrait on
+  // phones, where a 16°-wide window shows ~26° of latitude.
+  const points: GridPoint[] = buildGridPoints(center.latitude, center.longitude, 8, 8, 26, 16);
   const unitPart =
     layer === 'temperature' ? settings.temperature : layer === 'wind' ? settings.wind : 'aqi';
   const key = `${layer}:${center.latitude.toFixed(2)},${center.longitude.toFixed(2)}:${unitPart}`;

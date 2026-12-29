@@ -1,0 +1,599 @@
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+    'Inter Variable', 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --text-1: #ffffff;
+  --text-2: rgba(255, 255, 255, 0.68);
+  --text-3: rgba(255, 255, 255, 0.46);
+  --label: rgba(255, 255, 255, 0.56);
+  --hairline: rgba(255, 255, 255, 0.13);
+  --radius-card: 24px;
+  --radius-inner: 16px;
+  --radius-pill: 999px;
+  --accent: #5ac8fa;
+  --accent-strong: #0a84ff;
+  --blue: #64b5ff;
+  --danger: #ff453a;
+  --sheet-bg: #17171a;
+  --sheet-surface: #242428;
+  --sheet-text: rgba(255, 255, 255, 0.94);
+  --sheet-text-2: rgba(255, 255, 255, 0.56);
+  --sidebar-width: 296px;
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+html {
+  background: #0a1124;
+}
+
+body {
+  overflow: hidden;
+  background: #0a1124;
+  color: var(--text-1);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.25;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.92);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.ui-icon {
+  display: block;
+  flex: none;
+}
+
+/* ---------- App frame ---------- */
+
+.app {
+  --card-bg: rgba(7, 17, 39, 0.66);
+  --card-border: rgba(255, 255, 255, 0.105);
+  --sidebar-bg: rgba(4, 10, 25, 0.62);
+  --sidebar-border: rgba(255, 255, 255, 0.085);
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  font-family: var(--font-sans);
+}
+
+.app[data-day='true'] {
+  --card-bg: rgba(5, 24, 54, 0.58);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --sidebar-bg: rgba(5, 18, 42, 0.56);
+}
+
+.app[data-condition='storm'] {
+  --card-bg: rgba(6, 10, 22, 0.66);
+  --sidebar-bg: rgba(4, 8, 19, 0.62);
+}
+
+.app[data-condition='snow'] {
+  --card-bg: rgba(12, 27, 53, 0.56);
+}
+
+.app-main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin-left: var(--sidebar-width);
+  width: calc(100% - var(--sidebar-width));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+}
+
+.app-main::-webkit-scrollbar {
+  width: 8px;
+}
+
+.app-main::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  background-clip: content-box;
+}
+
+.app-content {
+  width: 100%;
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+}
+
+.screen-enter {
+  animation: screenIn 0.45s cubic-bezier(0.22, 0.8, 0.26, 1) both;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Shared surfaces ---------- */
+
+.glass-card {
+  position: relative;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(115% 120% at 10% 0%, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 40%),
+    linear-gradient(158deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 0.022) 100%),
+    var(--card-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02),
+    0 18px 44px rgba(2, 7, 18, 0.22);
+  -webkit-backdrop-filter: blur(34px) saturate(155%);
+  backdrop-filter: blur(34px) saturate(155%);
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--label);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.062em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.label .ui-icon {
+  opacity: 0.85;
+}
+
+.muted {
+  color: var(--text-2);
+}
+
+/* ---------- Buttons ---------- */
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  color: var(--text-1);
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  transition:
+    background 0.18s ease,
+    transform 0.16s ease,
+    border-color 0.18s ease;
+}
+
+.icon-button:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.icon-button:active {
+  transform: scale(0.93);
+}
+
+.icon-button--sm {
+  width: 34px;
+  height: 34px;
+}
+
+.icon-button--lg {
+  width: 48px;
+  height: 48px;
+}
+
+.icon-button--outline {
+  background: rgba(16, 26, 48, 0.28);
+}
+
+.icon-button--plain {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.icon-button--plain:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.icon-button--sheet {
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.13);
+  color: var(--sheet-text);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.icon-button--sheet:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-pill);
+  color: var(--text-1);
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background 0.18s ease,
+    transform 0.16s ease;
+}
+
+.pill-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.pill-button:active {
+  transform: scale(0.97);
+}
+
+.pill-button--solid {
+  border-color: transparent;
+  color: #12161f;
+  background: #ffffff;
+}
+
+.pill-button--solid:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.pill-button--accent {
+  border-color: transparent;
+  color: #ffffff;
+  background: var(--accent-strong);
+}
+
+.pill-button--accent:hover {
+  background: #2a96ff;
+}
+
+/* ---------- Segmented controls ---------- */
+
+.segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.segmented button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.segmented button:hover {
+  color: var(--text-1);
+}
+
+.segmented button[aria-pressed='true'],
+.segmented button[aria-checked='true'] {
+  color: var(--text-1);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.segmented--light button[aria-pressed='true'],
+.segmented--light button[aria-checked='true'] {
+  color: #16181f;
+  background: #ffffff;
+}
+
+.segmented--sheet {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.segmented--sheet button {
+  color: var(--sheet-text-2);
+}
+
+.segmented--sheet button[aria-pressed='true'],
+.segmented--sheet button[aria-checked='true'] {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ---------- Loading ---------- */
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.17), transparent);
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes screenIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Glass material (popups, toolbar buttons, map controls) ---------- */
+
+.glass-surface {
+  position: relative;
+  width: 100%;
+}
+
+.glass-surface__material {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 80% at 14% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 30%, rgba(255, 255, 255, 0) 56%),
+    linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(255, 255, 255, 0.055) 30%,
+      rgba(255, 255, 255, 0.025) 62%,
+      rgba(255, 255, 255, 0.1) 100%
+    ),
+    rgba(14, 21, 38, 0.44);
+  -webkit-backdrop-filter: blur(42px) saturate(165%);
+  backdrop-filter: blur(42px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.13),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 30px 74px rgba(2, 7, 20, 0.44),
+    0 0 0 0.5px rgba(255, 255, 255, 0.06);
+}
+
+.glass-surface__material::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(70% 55% at 78% 6%, rgba(138, 198, 255, 0.13) 0%, rgba(138, 198, 255, 0) 62%);
+  pointer-events: none;
+}
+
+.glass-surface__material::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 34px rgba(255, 255, 255, 0.035);
+  pointer-events: none;
+}
+
+.glass-surface__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.glass-icon-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  border-radius: 50%;
+  color: #ffffff;
+  cursor: pointer;
+  background:
+    radial-gradient(110% 100% at 30% 0%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.09) 100%),
+    rgba(16, 26, 48, 0.34);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  backdrop-filter: blur(26px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 8px 22px rgba(2, 8, 22, 0.22);
+  transition:
+    background 0.18s ease,
+    transform 0.16s ease,
+    box-shadow 0.18s ease;
+}
+
+.glass-icon-btn:hover {
+  background:
+    radial-gradient(110% 100% at 30% 0%, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.1) 38%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0.12) 100%),
+    rgba(19, 31, 56, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 10px 26px rgba(2, 8, 22, 0.28);
+}
+
+.glass-icon-btn:active {
+  transform: scale(0.94);
+}
+
+@media (max-width: 1023px) {
+  .app-main {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-content {
+    padding: 0 12px 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
